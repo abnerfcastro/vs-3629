@@ -3,28 +3,31 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Uppsögn</title>
+    <title>RGN Breyting</title>
     <script src="https://syn--vlocabnerc.sandbox.my.site.com/service/lightning/lightning.out.js"></script>
   </head>
 
   <body>
     <div id="container"></div>
     <script>
-      const appName = "c:stcExternalApprovalAuraContainer";
-      const componentName = "c:stcExternalApprovalContainer";
-      const lightningEndpoint = "https://syn--vlocabnerc.sandbox.my.site.com/service";
+      const appName = "c:rcpExternalApprovalAuraContainer";
+      const componentName = "c:rcpExternalApprovalContainer";
+      const lightningEndpoint =
+        "https://syn--vlocabnerc.sandbox.my.site.com/service";
       const targetElement = document.querySelector("#container");
 
       const urlParams = new URLSearchParams(window.location.search);
-      
-        const uuid = urlParams.get('cId');
-        const actionType = urlParams.get('action');
-        const componentAttributes = {
-			      uuid,
-            actionType
-        };
-          
-        $Lightning.use(appName, function () {
+
+      const uuid = urlParams.get("cId");
+      const actionType = urlParams.get("action");
+      const componentAttributes = {
+        uuid,
+        actionType,
+      };
+
+      $Lightning.use(
+        appName,
+        function () {
           $Lightning.createComponent(
             componentName,
             componentAttributes,
@@ -33,7 +36,9 @@
               console.log("lwc has been initiated!");
             }
           );
-        },lightningEndpoint);
+        },
+        lightningEndpoint
+      );
     </script>
   </body>
 </html>
